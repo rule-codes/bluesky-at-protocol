@@ -21,3 +21,16 @@ struct `Bluesky.ATProtocol.TID Tests` {
         #expect(throws: Bluesky.ATProtocol.Error.self) { try Bluesky.ATProtocol.TID("jzzzzzzzzzzzzz") }
     }
 }
+
+extension `Bluesky.ATProtocol.TID Tests` {
+
+    @Test
+    func `a TID made from a moment and a clock is its sortable base32 text`() throws {
+        #expect(Bluesky.ATProtocol.TID(microseconds: 0, clock: 0).description == "2222222222222")
+        #expect(Bluesky.ATProtocol.TID(microseconds: 1, clock: 0).description == "2222222222322")
+        #expect(Bluesky.ATProtocol.TID(microseconds: (1 << 53) - 1, clock: 1023).description == "bzzzzzzzzzzzz")
+        let moment = Bluesky.ATProtocol.TID(microseconds: 1_795_000_000_000_000, clock: 7)
+        #expect(try Bluesky.ATProtocol.TID(moment.description) == moment)
+        #expect(moment.description < Bluesky.ATProtocol.TID(microseconds: 1_795_000_000_000_001, clock: 7).description)
+    }
+}

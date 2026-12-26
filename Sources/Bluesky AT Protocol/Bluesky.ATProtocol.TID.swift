@@ -12,6 +12,10 @@ extension Bluesky.ATProtocol {
             else { throw .tid }
             self.value = String(text)
         }
+
+        init(sortable value: String) {
+            self.value = value
+        }
     }
 }
 
