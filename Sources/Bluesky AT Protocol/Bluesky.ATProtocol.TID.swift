@@ -7,8 +7,7 @@ extension Bluesky.ATProtocol {
         public init(_ text: some StringProtocol) throws(Bluesky.ATProtocol.Error) {
             let bytes = text.utf8
             guard bytes.count == 13, bytes.allSatisfy(Self.isSortable), let first = bytes.first,
-                first <= UInt8(ascii: "7")
-                    || (UInt8(ascii: "a")...UInt8(ascii: "j")).contains(first)
+                first <= UInt8(ascii: "j")
             else { throw .tid }
             self.value = String(text)
         }

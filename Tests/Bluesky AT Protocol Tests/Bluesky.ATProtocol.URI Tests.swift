@@ -9,7 +9,7 @@ struct `Bluesky.ATProtocol.URI Tests` {
         #expect(try Bluesky.ATProtocol.URI(text).description == text)
     }
 
-    @Test(arguments: ["at://foo.com/", "at://user:pass@foo.com", "at://foo.com/example/123", "at://computer", "at://example.com:3000", "at:/foo.com"])
+    @Test(arguments: ["at://foo.com/", "at://user:pass@foo.com", "at://foo.com/example/123", "at://computer", "at://example.com:3000", "at:/foo.com", "at://foo.com/com.example.foo/123/456"])
     func `a text that is no AT URI is refused`(text: String) {
         #expect(throws: Bluesky.ATProtocol.Error.self) { try Bluesky.ATProtocol.URI(text) }
     }
@@ -19,5 +19,15 @@ struct `Bluesky.ATProtocol.URI Tests` {
         let longest = "at://did:plc:" + String(repeating: "a", count: 2040) + "/com.example.foo/" + String(repeating: "b", count: 512)
         #expect(try Bluesky.ATProtocol.URI(longest).description == longest)
         #expect(throws: Bluesky.ATProtocol.Error.self) { try Bluesky.ATProtocol.URI("at://" + String(repeating: "a", count: 8192)) }
+    }
+
+    @Test
+    func `an AT URI of 8192 bytes is refused for its part and a longer one for its length`() {
+        #expect(throws: Bluesky.ATProtocol.Error.identifier) {
+            try Bluesky.ATProtocol.URI("at://did:plc:" + String(repeating: "a", count: 8159) + "/com.example.foo/123")
+        }
+        #expect(throws: Bluesky.ATProtocol.Error.uri) {
+            try Bluesky.ATProtocol.URI("at://did:plc:" + String(repeating: "a", count: 8160) + "/com.example.foo/123")
+        }
     }
 }

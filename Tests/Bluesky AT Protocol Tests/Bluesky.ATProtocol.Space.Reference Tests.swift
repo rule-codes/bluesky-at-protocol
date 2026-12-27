@@ -23,4 +23,14 @@ struct `Bluesky.ATProtocol.Space.Reference Tests` {
         #expect(try Bluesky.ATProtocol.Space.Reference(longest).description == longest)
         #expect(throws: Bluesky.ATProtocol.Error.self) { try Bluesky.ATProtocol.Space.Reference("at:space/" + String(repeating: "a", count: 8192)) }
     }
+
+    @Test
+    func `a space reference of 8192 bytes is refused for its part and a longer one for its length`() {
+        #expect(throws: Bluesky.ATProtocol.Error.identifier) {
+            try Bluesky.ATProtocol.Space.Reference("at:space/did:plc:" + String(repeating: "a", count: 8152) + "/com.example.forum/self")
+        }
+        #expect(throws: Bluesky.ATProtocol.Error.spaceReference) {
+            try Bluesky.ATProtocol.Space.Reference("at:space/did:plc:" + String(repeating: "a", count: 8153) + "/com.example.forum/self")
+        }
+    }
 }

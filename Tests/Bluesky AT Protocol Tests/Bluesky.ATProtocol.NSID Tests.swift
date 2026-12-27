@@ -4,7 +4,7 @@ import Testing
 @Suite
 struct `Bluesky.ATProtocol.NSID Tests` {
 
-    @Test(arguments: ["com.example.fooBar", "net.users.bob.ping", "a-0.b-1.c", "cn.8.lex.stuff"])
+    @Test(arguments: ["com.example.fooBar", "net.users.bob.ping", "a-0.b-1.c", "cn.8.lex.stuff", "com.example.fooBar2"])
     func `a NSID is read and written as its text`(text: String) throws {
         #expect(try Bluesky.ATProtocol.NSID(text).description == text)
     }
