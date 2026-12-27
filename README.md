@@ -11,13 +11,13 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.package(url: "https://github.com/rule-codes/bluesky-at-protocol", branch: "main")`
 - `.product(name: "Bluesky AT Protocol", package: "bluesky-at-protocol")`
 - `.product(name: "Bluesky AT Protocol JSON", package: "bluesky-at-protocol")`, which needs `traits: ["JSON"]` on the `.package` line
-- `.product(name: "Bluesky AT Protocol Form", package: "bluesky-at-protocol")`, which needs `traits: ["Form"]`
+- `.product(name: "Bluesky AT Protocol Form", package: "bluesky-at-protocol")`, which needs `traits: ["Form"]` on the `.package` line
 
 ## Products
 
 - `Bluesky AT Protocol` (library)
-- `Bluesky AT Protocol JSON` (library), each identifier as a JSON string
-- `Bluesky AT Protocol Form` (library), each identifier as a form value
+- `Bluesky AT Protocol JSON` (library)
+- `Bluesky AT Protocol Form` (library)
 
 ## Traits
 
@@ -31,22 +31,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - tvOS 27
 - watchOS 27
 - visionOS 27
-
-## Editions
-
-The [AT Protocol specification](https://atproto.com/specs/atp) as published on 25 December 2026. Each limit is the one it states:
-
-| Type | Longest | Source |
-|---|---|---|
-| `Handle` | 253, labels of 63 | [Handle](https://atproto.com/specs/handle) |
-| `NSID` | 317, authority 253, name 63 | [NSID](https://atproto.com/specs/nsid) |
-| `TID` | exactly 13 | [TID](https://atproto.com/specs/tid) |
-| `Record.Key` | 512 | [Record Key](https://atproto.com/specs/record-key) |
-| `URI` | 8,192 | [AT URI](https://atproto.com/specs/at-uri-scheme) |
-| `Space.Reference` | 8,192 | [Spaces](https://atproto.com/specs/space) |
-| `CID` | exactly 59 | [Data Model](https://atproto.com/specs/data-model), its blessed CIDs: version 1, DRISL or raw, SHA-256, base32 |
-
-A DID inside an identifier, a URI or a space reference is at most 2,048 long and has a method of letters only, as [DID](https://atproto.com/specs/did) states. A handle and the authority of an NSID are kept in lower case.
 
 ## Interface
 
@@ -65,3 +49,7 @@ A DID inside an identifier, a URI or a space reference is at most 2,048 long and
 - `Bluesky.ATProtocol.Space.Reference` (struct)
 - `Bluesky.ATProtocol.TID` (struct)
 - `Bluesky.ATProtocol.URI` (struct)
+
+## Left out
+
+- Everything of the [AT Protocol specification](https://atproto.com/specs/atp), as published on 25 December 2026, but its identifiers: handle, NSID, TID, record key, AT URI, space reference and CID. Each limit of these types is the one that edition states.
