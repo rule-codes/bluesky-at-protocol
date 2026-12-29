@@ -1,10 +1,12 @@
 # bluesky-at-protocol
 
-Use this package when you read, check or write an identifier of the AT Protocol: a handle, an NSID, a TID, a record key, an AT URI, a space reference or a CID.
+Not affiliated with or endorsed by Bluesky.
+
+The AT Protocol specification's identifiers (handle, NSID, TID, record key, AT URI, space reference, CID) as checked types.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
